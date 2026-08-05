@@ -65,8 +65,19 @@ GitHub Actions validates the notebook JSON and checks its code cells for Python
 syntax errors. It does not train the model because the simulation dataset is not
 stored in this repository.
 
-## License and citation
+## Citations
 
-Add the appropriate license and citation information before making the
-repository public. Confirm that the molecular-dynamics inputs can be shared if
-you later publish them separately.
+The RRM molecular-dynamics simulations and their structural analyses underlying
+  this dataset are described in:
+
+  > K. Rahimi, A. Gupta, K. Malekzadeh, and G. H. Zerze,
+  > “Stabilizing Effect of Neighboring Disordered RGG Domain on the Folded State
+  > of FUS-RRM,” *The Journal of Physical Chemistry B*, vol. 130, no. 27,
+  > pp. 6773–6781, 2026.
+  > https://doi.org/10.1021/acs.jpcb.6c02052
+
+  If you use the simulation data, contact maps, or conformational-state definitions
+  from this repository, please cite the paper above.
+
+  The convolutional neural-network workflow presented in this repository was
+  developed separately and is not part of the analyses reported in that paper.
