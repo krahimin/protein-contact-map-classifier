@@ -1,0 +1,39 @@
+name: Notebook checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install notebook tooling
+        run: python -m pip install --disable-pip-version-check nbformat
+      - name: Validate notebook and code syntax
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          import nbformat
+
+          path = Path("deep-learning-dataset.ipynb")
+          notebook = nbformat.read(path, as_version=4)
+          nbformat.validate(notebook)
+
+          for index, cell in enumerate(notebook.cells, start=1):
+              if cell.cell_type != "code":
+                  continue
+              try:
+                  ast.parse(cell.source, filename=f"{path}:cell-{index}")
+              except SyntaxError as error:
+                  raise SystemExit(f"Invalid Python in cell {index}: {error}")
+          PY
